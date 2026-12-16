@@ -68,15 +68,29 @@ The app is local-only and has **no INTERNET permission** (libraries that request
 | `CAMERA` | Photographing receipts; requested when "Scan your receipt" is tapped. |
 | `POST_NOTIFICATIONS` | The optional daily reminder at 20:30, "planned transaction performed" and "budget limit reached"; requested when the reminder is turned on or a plan or budget is saved. |
 | `RECEIVE_BOOT_COMPLETED` | Scheduling the reminder again after a restart. |
-| `SCHEDULE_EXACT_ALARM` | Recording planned transactions and showing the daily reminder at the time the user set (decision D10). From Android 14 the user allows it in system settings; without it the alarms stay inexact. Not `USE_EXACT_ALARM`, which Play keeps for alarm-clock and calendar apps. **Before release:** check the Play Console rules for exact-alarm permissions (Play Console help, answer 12253906). |
+| `SCHEDULE_EXACT_ALARM` | Recording planned transactions and showing the daily reminder at the time the user set (decision D10). From Android 14 the user allows it in system settings; without it the alarms stay inexact. Not `USE_EXACT_ALARM`, which Play keeps for alarm-clock and calendar apps. No Play declaration is needed for it; see below. |
 | `USE_BIOMETRIC` | The optional app lock. |
 | `com.android.vending.BILLING` | Ledger Pro, bought through Google Play (decision D1); added by Play Billing. |
 | `BIND_SERVICE` (AICore) | Talking to Gemini Nano on the device, if the phone has it. |
+
+**Exact alarms, checked on 16 December 2026.** Google Play's policy "Permissions and APIs that Access Sensitive
+Information" (Play Console help, answer 9888170, section "Exact Alarm Permission") restricts `USE_EXACT_ALARM`
+only: apps that ask for it are reviewed, must fill in a Play Console declaration, and must be alarm, timer or
+calendar apps. For every other use the policy points to `SCHEDULE_EXACT_ALARM`, which is what Ledger declares, and
+asks for no declaration, form or review for it. So there is nothing to fill in. Ledger also follows Android's
+guidance for that permission: it checks `canScheduleExactAlarms()`, sends the user to the system page, listens for
+the change, and falls back to inexact alarms. (Answer 12253906, which this file named before, is Play's deadlines
+page and says nothing about exact alarms.) This was read from the policy pages, not seen in Play Console, because
+there is no Console account yet; if the upload form does ask about exact alarms, the answer is the row above.
 
 ## 6. Store listing assets
 - Icon: `app/src/main/ic_launcher-playstore.png` (512 × 512), generated with the launcher icons by
   `tools/make-icons.py` from the iOS icon.
 - Screenshots and feature graphic: still to make.
+
+The pictures in the phone's widget picker are not store assets but part of the app:
+`res/drawable*-nodpi/widget_preview_*.png`, one set per language. `tools/make-widget-previews.py` retakes them
+from the real widgets on an emulator; its first lines list the steps. Do that when the look of a widget changes.
 
 ## 7. Ledger Pro (Google Play Billing)
 The subscriptions and their prices live in Play Console (`work.spyglee.ledger.pro.monthly` and `.yearly`, the iOS

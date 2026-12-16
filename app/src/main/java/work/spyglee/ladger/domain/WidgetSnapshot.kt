@@ -76,6 +76,38 @@ data class WidgetSnapshot(
             )
         }
 
+        /**
+         * Example data, the same as iOS's `WidgetSnapshot.sample`, which fills the widgets in iOS's widget
+         * gallery: 515 spent of a general limit of 800 in four categories, a month balance of 1,285 and
+         * three transactions. On Android it is what the picker's preview pictures were made from.
+         */
+        fun sample(now: Instant, zone: ZoneId, foodName: String, eatingOutName: String): WidgetSnapshot {
+            val food = Category(id = 1, name = foodName, systemImage = "basket", color = CategoryColor.GREEN)
+            val eatingOut = Category(id = 2, name = eatingOutName, systemImage = "fork.knife", color = CategoryColor.ORANGE)
+            return WidgetSnapshot(
+                month = MonthRange.containing(now, zone),
+                budget = WidgetBudget(BudgetUsage(Budget(monthlyLimit = BigDecimal(800)), spent = BigDecimal(515)), category = null),
+                slices = listOf(
+                    WidgetSlice(food.name, BigDecimal(240), food.color),
+                    WidgetSlice(eatingOut.name, BigDecimal(135), eatingOut.color),
+                    WidgetSlice("", BigDecimal(90), CategoryColor.BLUE),
+                    WidgetSlice("", BigDecimal(50), CategoryColor.PURPLE),
+                ),
+                monthBalance = BigDecimal(1285),
+                recentTransactions = listOf(
+                    WidgetTransaction(
+                        Transaction(amount = BigDecimal("23.40"), kind = TransactionKind.EXPENSE, note = "Konzum", date = now.minusSeconds(3_600), categoryId = food.id),
+                        food,
+                    ),
+                    WidgetTransaction(
+                        Transaction(amount = BigDecimal(12), kind = TransactionKind.EXPENSE, date = now.minusSeconds(7_200), categoryId = eatingOut.id),
+                        eatingOut,
+                    ),
+                    WidgetTransaction(Transaction(amount = BigDecimal(100), kind = TransactionKind.TRANSFER, date = now.minusSeconds(86_400)), null),
+                ),
+            )
+        }
+
         /** The general limit when it's set and on, otherwise the first active category budget by name, as on iOS. */
         private fun shownBudget(usages: List<BudgetUsage>, categories: Map<Long, Category>): WidgetBudget? {
             val shown = usages.filter { it.budget.isActive && it.budget.monthlyLimit.signum() > 0 }

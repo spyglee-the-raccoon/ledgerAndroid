@@ -3,6 +3,7 @@ package work.spyglee.ladger.widget
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -23,7 +24,19 @@ class WidgetData(
     private val settings: SettingsRepository,
     private val uncategorizedName: () -> String,
 ) {
+    /** Example data shown instead of the database's while it's set; see [showSample]. */
+    private val sample = MutableStateFlow<WidgetSnapshot?>(null)
+
+    /**
+     * Fills the widgets with [snapshot] instead of the user's data until the app's process ends, or
+     * until it's called with null. Debug builds use it to take the picker's preview pictures.
+     */
+    fun showSample(snapshot: WidgetSnapshot?) {
+        sample.value = snapshot
+    }
+
     suspend fun load(now: Instant = Instant.now(), zone: ZoneId = ZoneId.systemDefault()): WidgetState {
+        sample.value?.let { return WidgetState(it, hideAmounts = false) }
         val month = MonthRange.containing(now, zone)
         val snapshot = WidgetSnapshot.make(
             now = now,
@@ -39,7 +52,7 @@ class WidgetData(
 
     /** Emits when anything the widgets show may have changed, starting with the current state. */
     fun changes(): Flow<Unit> =
-        combine(database.invalidationTracker.createFlow(*TABLES), settings.isAppLockOn) { _, _ -> }
+        combine(database.invalidationTracker.createFlow(*TABLES), settings.isAppLockOn, sample) { _, _, _ -> }
 
     /** The current state, and a new one after every change. */
     fun observe(): Flow<WidgetState> = changes().map { load() }

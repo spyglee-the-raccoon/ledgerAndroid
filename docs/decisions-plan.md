@@ -152,7 +152,8 @@ The app switcher stays as it is (decided).
 - 169 unit tests and 36 instrumented tests pass.
 - Not checked: timing while a real phone sits idle for a long time. That's for the phone session.
 
-**Before release:** check the Play Console rules for exact-alarm permissions (help article 12253906).
+**Checked on 16 December:** Google Play asks for no declaration for `SCHEDULE_EXACT_ALARM`; only
+`USE_EXACT_ALARM` is reviewed. The details are in [RELEASE.md](RELEASE.md), section 5.
 
 ## 5. Per-app language (D8)
 **Done**, branch `per-app-language`.
@@ -223,9 +224,16 @@ sends strings to translators (D14).
 
 179 unit tests (6 new) and 36 instrumented tests pass.
 
+**Added on 16 December: previews in the widget picker.** Each widget has a picture (`android:previewImage`),
+so the picker shows the widget and not the app icon. The pictures are the real widgets with the example data iOS
+shows in its widget gallery (`WidgetSnapshot.sample`), taken on the emulator by `tools/make-widget-previews.py`,
+once per language. In debug builds `--ez widget_sample true` on the start command fills the widgets with that
+data until the app is closed.
+
 **Not done:**
 - **Generated previews in the widget picker (Android 15+).** `setWidgetPreviews` is limited to about two calls
-  an hour, which needs some care; the picker shows the app icon meanwhile. A follow-up if wanted.
+  an hour, which needs some care. They would follow the dark theme and the phone's currency, which the fixed
+  pictures can't. A follow-up if wanted.
 - **The lock-on look needs agreeing with iOS (#16)**, so both apps match.
 
 ## 7. Pro subscription (D1)

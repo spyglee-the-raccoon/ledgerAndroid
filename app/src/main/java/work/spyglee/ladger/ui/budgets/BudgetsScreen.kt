@@ -125,19 +125,21 @@ fun BudgetsScreen(onBack: () -> Unit, onAdd: () -> Unit, onEdit: (Long) -> Unit)
         },
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize().padding(padding)) {
-            state.general?.let { general ->
-                item(key = "general") {
-                    ToggleOrDeleteSwipe(
-                        isOn = general.budget.isActive,
-                        turnOnLabel = activate,
-                        turnOffLabel = deactivate,
-                        onToggle = { viewModel.setActive(general.budget, !general.budget.isActive) },
-                        onDelete = null,
-                    ) {
-                        BudgetCard(general, category = null, onClick = { onEdit(general.budget.id) }, onActiveChange = { viewModel.setActive(general.budget, it) })
-                    }
-                    HorizontalDivider()
+            // Nothing until the budgets are read. The general limit always exists (the view model makes sure), so
+            // it's only missing while loading. Drawing the rest first would hide it: a list keeps its first row in
+            // place when a row is added above it, so a list longer than the screen opened at "Categories".
+            val general = state.general ?: return@LazyColumn
+            item(key = "general") {
+                ToggleOrDeleteSwipe(
+                    isOn = general.budget.isActive,
+                    turnOnLabel = activate,
+                    turnOffLabel = deactivate,
+                    onToggle = { viewModel.setActive(general.budget, !general.budget.isActive) },
+                    onDelete = null,
+                ) {
+                    BudgetCard(general, category = null, onClick = { onEdit(general.budget.id) }, onActiveChange = { viewModel.setActive(general.budget, it) })
                 }
+                HorizontalDivider()
             }
             item(key = "categories") { SectionHeader(stringResource(R.string.categories), Modifier.padding(top = 8.dp)) }
             items(state.categoryBudgets, key = { it.budget.id }) { usage ->

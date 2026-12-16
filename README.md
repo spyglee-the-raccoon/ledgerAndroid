@@ -49,6 +49,9 @@ Releasing, signing and the Play Data safety answers: [docs/RELEASE.md](docs/RELE
 - `tools/make-ka-ching.py`: regenerates the sound played after adding a transaction.
 - `tools/make-widget-previews.py`: retakes the widget pictures shown in the widget picker, from the real widgets
   on an emulator (needs Pillow and adb). Run it when the look of a widget changes.
+- `tools/make-store-screenshots.py`: retakes the Google Play screenshots and feature graphic in
+  `fastlane/metadata/android`, from the real app on an emulator with iOS's demo data (needs Pillow and adb). It
+  deletes the app's data on that emulator.
 
 ## Docs
 - [docs/android-status.md](docs/android-status.md): where Android stands and what comes next, for the iOS developer.

@@ -26,6 +26,8 @@ Everything below is merged into Android `main`, newest first. The D numbers are 
 
 | Merged | What | From | Pull request |
 | --- | --- | --- | --- |
+| 16 Dec | The Google Play listing is drafted in all four languages: texts, eight screenshots and the feature graphic, in `fastlane/metadata/android` | Android only | #18 |
+| 16 Dec | Fix: Budgeting opened with the general limit scrolled out of view when there were more category limits than fit on the screen | Android only | #18 |
 | 16 Dec | The phone's widget picker shows a picture of each widget, with the sample data iOS shows, in all four languages | Android only | #17 |
 | 16 Dec | The month chart sweeps in when it appears; the Categories list is in name order; the "balance" typo is gone | iOS `9235d59` | #16 |
 | 25 Nov | The CSV format written down for both apps, in [csv-format.md](csv-format.md) | D12 | #15 |
@@ -43,7 +45,7 @@ Everything below is merged into Android `main`, newest first. The D numbers are 
 | 10 Nov | Budgets, receipt items and photos, price comparison, Sources renamed to Accounts | iOS `46702e5` | #2 |
 | until 21 Oct | Everything up to planned transactions and list search | iOS up to `f909b82` | earlier |
 
-All 203 unit tests and 45 instrumented tests pass on an emulator. The multi-page scans also ran on a real phone with
+All 203 unit tests and 46 instrumented tests pass on an emulator. The multi-page scans also ran on a real phone with
 Android 17 on 25 November.
 
 ## Pro subscription
@@ -129,8 +131,10 @@ public release, so it's worth starting soon. Android can test Pro once steps 1�
      trading), and even apps with none must fill it in
      ([Google](https://support.google.com/googleplay/android-developer/answer/13849271)).
    - The content rating, target audience and ads (none).
-9. **Store listing:** the description, screenshots and a 1024 × 500 feature graphic. The 512 × 512 icon is ready.
-   The text can follow the App Store listing.
+9. **Store listing:** the description, screenshots and a 1024 × 500 feature graphic. Android has drafted all of it
+   in English, Croatian, Ukrainian and Polish, in `fastlane/metadata/android` ([RELEASE.md](RELEASE.md), section
+   6), and the 512 × 512 icon is ready. Please read the texts: they can follow the App Store listing instead, and
+   the app's name on Google Play ("Ledger: Budget & Expenses" in the draft) should match what you use there.
 10. **Closed test.** A personal account created after 13 November 2023 needs at least 12 testers, opted in for 14
     days in a row, before it can apply for production on the Dashboard
     ([Google](https://support.google.com/googleplay/android-developer/answer/14151465)).
@@ -169,7 +173,7 @@ Most come from the decisions doc and [ios-issues.md](ios-issues.md).
 - [ ] **Siri logging and the app lock.** Still open: should logging a transaction through Siri check the lock?
 - [ ] **Translations (D14).** Android has 47 strings of its own, 16 of them for Pro, listed in
   [translations-to-review.md](translations-to-review.md). They were translated without a native speaker; please send
-  them to the translators with the iOS strings.
+  them to the translators with the iOS strings. The Google Play listing texts are in the same position.
 - [x] **Version numbers (D7).** Android takes the iOS version of the commit it's synced to: both are 1.0. Build
   numbers are separate. When iOS moves to a new version, please say so in the commit.
 

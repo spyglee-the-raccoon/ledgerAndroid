@@ -1,0 +1,38 @@
+Ledger je jednostavna i privatna aplikacija za kućni proračun. Bilježite što trošite i zarađujete i odmah vidite kamo je otišao novac ovog mjeseca.
+
+SVAKI DAN
+• Dodajte rashod, prihod ili prijenos u nekoliko dodira
+• Vodite više računa: karticu, gotovinu, štednju
+• Pogledajte mjesec kao grafikon po kategorijama, s ukupnim stanjem ispod
+• Grupirajte transakcije u kolekcije, za putovanje ili projekt
+• Stavite stanje mjeseca, limit ili zadnje transakcije na početni zaslon kao widgete
+
+PRORAČUN
+• Postavite opći mjesečni limit i limit za bilo koju kategoriju
+• Dobijte obavijest kada se limit dosegne
+
+PLANIRANE TRANSAKCIJE
+• Najam, plaća i pretplate bilježe se sami na dan dospijeća
+
+RAČUNI IZ TRGOVINE
+• Fotografirajte račun i Ledger će upisati iznos, datum i trgovinu
+• Podijelite fotografiju ili PDF računa u Ledger iz druge aplikacije
+• Računi se čitaju na vašem telefonu i nikamo se ne šalju
+
+PRIVATNOST
+• Bez korisničkog računa, bez oglasa, bez praćenja
+• Aplikacija nema pristup internetu, pa vaši podaci ostaju kod vas
+• Zaključajte aplikaciju otiskom prsta ili licem
+• Izvezite sve u CSV datoteke i ponovno ih uvezite, i u Ledger na iPhoneu
+
+LEDGER PRO
+Za statistiku je potrebna pretplata Ledger Pro, mjesečna ili godišnja, s besplatnim tjednom za isprobavanje:
+• Prihodi i rashodi po mjesecima
+• Ušteđevina
+• Vodeće kategorije
+• Usporedba cijena: kako su se mijenjale cijene onoga što često kupujete
+
+Ledger je dostupan na engleskom, hrvatskom, poljskom i ukrajinskom jeziku.
+
+Uvjeti korištenja: https://spyglee.work/ledger/terms/
+Pravila privatnosti: https://spyglee.work/ledger/privacy/

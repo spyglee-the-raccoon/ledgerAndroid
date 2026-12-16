@@ -61,3 +61,12 @@ They live in `app/src/main/res/values*/strings_android.xml`. `%1$s` is replaced 
 The `pro_` strings are for Ledger Pro (decision D1): the paywall and "Manage subscription". `%1$s` in `pro_price_per_month` and `pro_price_per_year` is Google Play's price, such as "€2.99"; the trial strings are plurals, shown as quantity: text.
 
 The multi-page scan strings (decision D9) are for the receipt camera: `remove_page` reads out the button on a page's thumbnail, `%1$d` being the page number.
+
+## Google Play listing
+
+The listing texts in `fastlane/metadata/android/hr`, `uk` and `pl-PL` (`title.txt`, `short_description.txt`,
+`full_description.txt`) were also written without a native speaker, from the English ones in `en-US`. So was
+the line on each feature graphic, which is in `tools/make-store-screenshots.py`.
+
+The names in the screenshots (categories, accounts, notes, products) come from `tools/store-demo-names.tsv`.
+They are only seen in the pictures, so a quick look is enough.

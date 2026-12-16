@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasText
@@ -31,6 +32,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import work.spyglee.ladger.AppContainer
 import work.spyglee.ladger.R
+import work.spyglee.ladger.data.Budget
 import work.spyglee.ladger.data.Category
 import work.spyglee.ladger.data.LadgerDatabase
 import work.spyglee.ladger.data.Transaction
@@ -115,5 +117,27 @@ class BudgetingFlowTest {
 
         compose.onNodeWithContentDescription("Food, ${context.getString(R.string.active)}").performClick()
         compose.waitUntil(5_000) { runBlocking { database.budgetDao().getById(foodBudget.id)?.isActive } == false }
+    }
+
+    /**
+     * With more category limits than fit on the screen, the list used to open at "Categories", with the general
+     * limit hidden above it: the header was drawn before the budgets were read, and the list then kept it in place.
+     */
+    @Test
+    fun theGeneralLimitIsOnTopWhenTheListIsLongerThanTheScreen() {
+        runBlocking {
+            database.budgetDao().insert(Budget(monthlyLimit = BigDecimal("500")))
+            database.budgetDao().insert(Budget(monthlyLimit = BigDecimal("50"), categoryId = food))
+            repeat(14) { index ->
+                val category = database.categoryDao().insert(Category(name = "Category ${index + 1}"))
+                database.budgetDao().insert(Budget(monthlyLimit = BigDecimal("50"), categoryId = category))
+            }
+        }
+        compose.onNodeWithContentDescription(context.getString(R.string.settings)).performClick()
+        compose.onNodeWithText(context.getString(R.string.budgeting)).performClick()
+
+        waitForText(context.getString(R.string.categories))
+        compose.waitForIdle()
+        compose.onNodeWithText(context.getString(R.string.general_budget)).assertIsDisplayed()
     }
 }

@@ -1,0 +1,38 @@
+Ledger is a simple, private budgeting app. Note what you spend and earn, and see at a glance where this month's money went.
+
+EVERY DAY
+• Add an expense, an income or a transfer in a few taps
+• Keep several accounts: card, cash, savings
+• See the month as a chart by category, with your total balance below
+• Group transactions into collections, for a trip or a project
+• Put the month's balance, a budget or your latest transactions on the home screen as widgets
+
+BUDGETS
+• Set a general monthly limit and a limit for any category
+• Get a notification when a limit is reached
+
+PLANNED TRANSACTIONS
+• Rent, salary and subscriptions are recorded by themselves on the day they are due
+
+RECEIPTS
+• Photograph a receipt and Ledger fills in the total, the date and the shop
+• Share a photo or a PDF of a bill into Ledger from another app
+• Receipts are read on your phone and are never sent anywhere
+
+PRIVATE
+• No account, no ads, no tracking
+• The app has no internet access, so your data stays with you
+• Lock the app with your fingerprint or face
+• Export everything to CSV files and import them again, also to and from Ledger on iPhone
+
+LEDGER PRO
+The statistics need a Ledger Pro subscription, monthly or yearly, with a free week to try it:
+• Incomes and expenses month by month
+• Savings
+• Top categories
+• Price comparison: how the prices of things you buy often have changed
+
+Ledger is available in English, Croatian, Polish and Ukrainian.
+
+Terms of Service: https://spyglee.work/ledger/terms/
+Privacy Policy: https://spyglee.work/ledger/privacy/

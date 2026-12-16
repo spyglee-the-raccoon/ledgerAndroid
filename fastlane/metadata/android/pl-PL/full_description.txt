@@ -1,0 +1,38 @@
+Ledger to prosta i prywatna aplikacja do budżetu domowego. Zapisuj, co wydajesz i zarabiasz, i od razu zobacz, na co poszły pieniądze w tym miesiącu.
+
+NA CO DZIEŃ
+• Dodaj wydatek, przychód lub przelew kilkoma dotknięciami
+• Prowadź kilka kont: kartę, gotówkę, oszczędności
+• Zobacz miesiąc jako wykres według kategorii, z łącznym saldem poniżej
+• Grupuj transakcje w kolekcje, na wyjazd lub projekt
+• Dodaj saldo miesiąca, limit lub ostatnie transakcje na ekran główny jako widżety
+
+BUDŻETOWANIE
+• Ustaw ogólny limit miesięczny i limit dla dowolnej kategorii
+• Otrzymaj powiadomienie, gdy limit zostanie osiągnięty
+
+PLANOWANE TRANSAKCJE
+• Czynsz, pensja i subskrypcje zapisują się same w dniu, w którym przypadają
+
+PARAGONY
+• Zrób zdjęcie paragonu, a Ledger uzupełni kwotę, datę i sklep
+• Udostępnij zdjęcie lub PDF rachunku do Ledgera z innej aplikacji
+• Paragony są odczytywane na Twoim telefonie i nigdzie nie są wysyłane
+
+PRYWATNOŚĆ
+• Bez konta, bez reklam, bez śledzenia
+• Aplikacja nie ma dostępu do internetu, więc Twoje dane zostają u Ciebie
+• Zablokuj aplikację odciskiem palca lub twarzą
+• Eksportuj wszystko do plików CSV i importuj je ponownie, także do i z Ledgera na iPhonie
+
+LEDGER PRO
+Statystyki wymagają subskrypcji Ledger Pro, miesięcznej lub rocznej, z darmowym tygodniem na próbę:
+• Przychody i wydatki miesiąc po miesiącu
+• Oszczędności
+• Największe kategorie
+• Porównanie cen: jak zmieniały się ceny rzeczy, które często kupujesz
+
+Ledger jest dostępny po angielsku, chorwacku, polsku i ukraińsku.
+
+Warunki korzystania: https://spyglee.work/ledger/terms/
+Polityka prywatności: https://spyglee.work/ledger/privacy/

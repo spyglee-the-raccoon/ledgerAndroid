@@ -72,6 +72,7 @@ The app is local-only and has **no INTERNET permission** (libraries that request
 | `USE_BIOMETRIC` | The optional app lock. |
 | `com.android.vending.BILLING` | Ledger Pro, bought through Google Play (decision D1); added by Play Billing. |
 | `BIND_SERVICE` (AICore) | Talking to Gemini Nano on the device, if the phone has it. |
+| `WAKE_LOCK`, `FOREGROUND_SERVICE` | Not asked for by the app itself: WorkManager adds them, and the widget library (Glance) uses WorkManager to redraw the widgets. The app starts no foreground service and declares no foreground service type. |
 
 **Exact alarms, checked on 16 December 2026.** Google Play's policy "Permissions and APIs that Access Sensitive
 Information" (Play Console help, answer 9888170, section "Exact Alarm Permission") restricts `USE_EXACT_ALARM`
@@ -86,7 +87,21 @@ there is no Console account yet; if the upload form does ask about exact alarms,
 ## 6. Store listing assets
 - Icon: `app/src/main/ic_launcher-playstore.png` (512 × 512), generated with the launcher icons by
   `tools/make-icons.py` from the iOS icon.
-- Screenshots and feature graphic: still to make.
+- Texts, screenshots and feature graphic: in `fastlane/metadata/android/<locale>`, for `en-US`, `hr`, `uk` and
+  `pl-PL` (Play's names for the four languages). The folder names are the ones fastlane's `supply` reads, so the
+  listing can be uploaded with it later; until then, copy them into Play Console by hand.
+  - `title.txt` (at most 30 characters), `short_description.txt` (80) and `full_description.txt` (4,000). They are
+    drafts: the iOS developer may want them to follow the App Store listing, and Croatian, Ukrainian and Polish
+    were written without a native speaker ([translations-to-review.md](translations-to-review.md)).
+  - `images/phoneScreenshots`: eight pictures, 1080 × 1920, PNG without transparency. Play takes 2 to 8, and
+    wants at least four of this size for its recommendations.
+  - `images/featureGraphic.png`: 1024 × 500, the app's name and one line of text beside two of the screenshots.
+    It leaves the icon out, because Play asks not to repeat it there.
+  - `tools/make-store-screenshots.py` retakes all of it from the real app on an emulator, with iOS's demo data
+    moved to today and its names translated (`tools/store-demo-names.tsv`). Hryvnia and złoty amounts are the
+    euro amounts times 40 and 4, so they look like real prices. **It deletes the app's data on the emulator.**
+    Run it when a screen in the pictures changes.
+  - Not made: tablet screenshots, which Play doesn't require.
 
 The pictures in the phone's widget picker are not store assets but part of the app:
 `res/drawable*-nodpi/widget_preview_*.png`, one set per language. `tools/make-widget-previews.py` retakes them

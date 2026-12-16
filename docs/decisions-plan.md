@@ -427,7 +427,8 @@ Android is now synced to iOS `1748a53`, apart from Siri (D3).
 ## For the iOS developer
 From the decisions; Android doesn't change the iOS repo.
 
-- **D2:** don't turn on iCloud sync before we've agreed whether Android needs sync too.
+- **D2:** don't turn on iCloud sync before we've agreed whether Android needs sync too. (iOS `9235d59` turned it on
+  on 2 December; the question is open in [android-status.md](android-status.md#before-the-ios-app-store-release).)
 - **D5:**
   - With the lock on, widgets show no amounts or notes (#16). Agree with Android on what's left (see PR 6).
   - Siri questions follow the same rule as widgets (#17).

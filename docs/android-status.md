@@ -1,11 +1,17 @@
 # Ledger for Android: status and next steps
 
-For the iOS developer. Updated 25 November 2026, and kept up to date with each Android pull request.
+For the iOS developer. Updated 16 December 2026, and kept up to date with each Android pull request.
 
 ## Summary
 
-The Android app matches iOS `main` as of 10 November (commit `1748a53`, version 1.0), apart from Siri, which has no
-Android equivalent for now (D3). It isn't on Google Play yet.
+The Android app matches iOS `main` as of 2 December (commit `9235d59`, tag `v1.0`), apart from two things:
+
+- Siri, which has no Android equivalent for now (D3).
+- iCloud sync, which iOS turned on in `9235d59`. Android has nothing like it, and in D2 we agreed to decide together
+  whether Android needs sync before iOS turns it on. See
+  [Before the iOS App Store release](#before-the-ios-app-store-release).
+
+It isn't on Google Play yet.
 
 The Pro subscription is in, but it can only be tested with real purchases and released once a Google Play Console
 account exists. [Play Console setup](#play-console-setup) lists what that takes; it's the main thing we need from
@@ -20,6 +26,7 @@ Everything below is merged into Android `main`, newest first. The D numbers are 
 
 | Merged | What | From | Pull request |
 | --- | --- | --- | --- |
+| 16 Dec | The month chart sweeps in when it appears; the Categories list is in name order; the "balance" typo is gone | iOS `9235d59` | #16 |
 | 25 Nov | The CSV format written down for both apps, in [csv-format.md](csv-format.md) | D12 | #15 |
 | 25 Nov | Multi-page receipt scans: Add page and Done after each photo, up to five pages | D9 | #14 |
 | 23 Nov | Version 1.0, the same as iOS | D7, iOS `fa64623` | #13 |
@@ -35,7 +42,7 @@ Everything below is merged into Android `main`, newest first. The D numbers are 
 | 10 Nov | Budgets, receipt items and photos, price comparison, Sources renamed to Accounts | iOS `46702e5` | #2 |
 | until 21 Oct | Everything up to planned transactions and list search | iOS up to `f909b82` | earlier |
 
-All 198 unit tests and 45 instrumented tests pass on an emulator. The multi-page scans also ran on a real phone with
+All 202 unit tests and 45 instrumented tests pass on an emulator. The multi-page scans also ran on a real phone with
 Android 17 on 25 November.
 
 ## Pro subscription
@@ -146,8 +153,16 @@ Most come from the decisions doc and [ios-issues.md](ios-issues.md).
 - [ ] **Widgets with the app lock on (#16).** iOS widgets still show the balance, budget and transactions while the
   app is locked. Android shows no amounts or notes: a lock instead of the balance, the budget's name and bar only,
   transactions without amount and note. The two should match before release.
-- [ ] **Visible iOS issues still open:** the dark-mode lock screen lets balances show through (#1), and the "blance"
-  typo (#9).
+- [ ] **iCloud sync is on in iOS `9235d59` (D2).** We agreed to decide first whether Android needs sync too. Android
+  has none: it would need a server or Google Drive, internet access and a login, which the app doesn't have today.
+  Two things to settle: is it fine for the first release that only iPhones sync, and what do we tell someone who
+  uses both an iPhone and an Android phone? Sync also found one new issue, [#21](ios-issues.md#21-default-categories-and-accounts-double-up-between-devices-in-different-languages):
+  the default categories and accounts double up between devices set to different languages.
+- [ ] **iPhone only, portrait only.** Since `9235d59` iOS doesn't run on iPad and doesn't rotate. Android still runs
+  on tablets and rotates. Should Android lock to portrait too? Since Android 16, apps built for it (as ours is)
+  can't lock the orientation on tablets and unfolded foldables, so those would keep rotating either way.
+- [ ] **Visible iOS issue still open:** the dark-mode lock screen lets balances show through (#1). The "blance" typo
+  (#9) is fixed in `9235d59`.
 - [ ] **URL scheme `ladger://` → `ledger://` (D6).** It's simpler to rename it before the first release, together
   with the widget links and the share extension.
 - [ ] **Siri logging and the app lock.** Still open: should logging a transaction through Siri check the lock?

@@ -11,6 +11,8 @@ typo in 9 are still open; 14 and 15 are new, from budgets and receipt items.
 Checked again at iOS `fa64623`: 11 is fixed and 15 mostly (receipt photos still aren't exported); 1, 7, 8, 10, 12, 14
 and the typo in 9 are still open; 16–19 are new, from widgets, Siri, budget alerts and the new CSV files.
 Found at `1748a53` while writing the CSV spec: 20, a small one in the CSV importer.
+Checked again at iOS `9235d59`: 7 and the typo in 9 are fixed; the commit doesn't touch the code behind the other
+open issues. 21 is new, from iCloud sync.
 
 ## 1. Dark mode: the lock screen probably lets balances show through
 `views/LockView.swift`, `components/BackgroundView.swift`, `ContentView.swift`
@@ -60,6 +62,8 @@ picker, so a scanned receipt is always dated "now". (Android currently does the 
 the date should be used, both apps can change together.)
 
 ## 7. Collections won't sync once iCloud is turned on
+**Fixed in iOS `9235d59`**, which turns iCloud sync on: the properties have defaults, and the transactions are an
+optional relationship with an inverse.
 `models/TransactionCollection.swift`
 
 CloudKit needs every property to be optional or have a default, and every relationship to have an
@@ -73,7 +77,8 @@ matches names ignoring case, so an import may attach transactions to either one.
 category and account names exactly too (`intents/LedgerEntities.swift`). Android does the same, to match.
 
 ## 9. Text
-- `unlock_reason` (English): "Unlock app to see the **blance** and manipulate transactions" — typo.
+- ~~`unlock_reason` (English): "Unlock app to see the **blance** and manipulate transactions" — typo.~~ **Fixed in
+  iOS `9235d59`**; Android's strings are regenerated from it.
 - `reminder_title` was "Budget Tracker" while the app is called Ladger. Since `6f46e7b` it is "Ledger", matching the
   iOS app's new display name; Android followed and is now called Ledger too.
 - ~~The app icon still had "Ladger" written under the logo.~~ **Fixed in iOS `46702e5`** (`Icon-3.png`, a script L);
@@ -178,6 +183,17 @@ on line 3. The rows themselves are read correctly. Android counts `\r\n` as one 
 **Fix:** split with `text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)`, which treats
 `\r\n` as one character, or replace `\r\n` with `\n` first. The exporter's `escaped` has the same split, so a note
 containing `\r\n` becomes two spaces; that's harmless.
+
+## 21. Default categories and accounts double up between devices in different languages
+`models/DefaultData.swift` (`seedIfNeeded`, `mergeSeededDuplicates`)
+
+Found at `9235d59`. A second device seeds its own default categories and accounts and then merges them into the
+first device's once those arrive over iCloud. It matches them by name, and the names are written in the language the
+device had when it seeded (`String(localized:)`). An iPhone set to Croatian and one set to English therefore never
+match: both sets stay, "Namirnice" next to "Groceries". The same happens when a default was renamed on the first
+device before the second one was set up. Android has no sync, so it isn't affected.
+**Fix:** give each default a fixed key that doesn't depend on the language (for example the English name, stored
+next to the shown name) and match on that.
 
 ## Optional: receipt OCR that reads O as zero
 On a monospace receipt font, Android's OCR read "UKUPNO" as "UKUPN0". The Android parser now treats

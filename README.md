@@ -2,8 +2,9 @@
 
 The Android version of Ledger, a local-only budgeting app; the iOS app (SwiftUI, in the
 `spyglee-the-raccoon/ledgerIos` repository) is the reference for features and behaviour. Android is up to date
-with iOS commit `1748a53`, version 1.0, following the decisions in [docs/decisions-plan.md](docs/decisions-plan.md).
-Siri has no Android equivalent for now (decision D3). The Pro subscription (decision D1) is coded and waits for the
+with iOS commit `9235d59`, version 1.0, following the decisions in [docs/decisions-plan.md](docs/decisions-plan.md).
+Siri has no Android equivalent for now (decision D3), and neither has the iCloud sync iOS turned on in `9235d59`
+(decision D2, still open). The Pro subscription (decision D1) is coded and waits for the
 Play Console to be tested with real Google Play purchases. Kotlin, Jetpack Compose, Room, CameraX and ML Kit; minSdk 26.
 
 The app has no INTERNET permission, also with Ledger Pro (purchases go through the Play Store app), and reads receipts on the device. Android's own backup is on (decision

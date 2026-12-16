@@ -30,10 +30,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import java.text.Collator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -53,9 +55,17 @@ import work.spyglee.ladger.ui.components.SwipeToDelete
 import work.spyglee.ladger.ui.theme.iconFor
 import work.spyglee.ladger.ui.theme.toColor
 
+/**
+ * By name, ignoring case and following the user's language, as iOS's `localizedStandardCompare`
+ * in `CategoriesView`. Categories with the same name keep their order.
+ */
+internal fun List<Category>.sortedByName(collator: Collator = Collator.getInstance()): List<Category> =
+    sortedWith(compareBy(collator) { it.name })
+
 class CategoriesViewModel(private val database: LadgerDatabase) : ViewModel() {
-    val categories: StateFlow<List<Category>> =
-        database.categoryDao().observeAll().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val categories: StateFlow<List<Category>> = database.categoryDao().observeAll()
+        .map { it.sortedByName() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** Transactions keep their data and become uncategorized. */
     fun delete(category: Category) {

@@ -197,7 +197,7 @@
     <string name="uncategorized">Uncategorized</string>
     <string name="unit_price">Unit price</string>
     <string name="unlock">Unlock</string>
-    <string name="unlock_reason">Unlock app to see the blance and manipulate transactions</string>
+    <string name="unlock_reason">Unlock app to see the balance and manipulate transactions</string>
     <string name="weekly">Weekly</string>
     <string name="widget_budget_description">Track your monthly limit.</string>
     <string name="widget_chart_description">This month\'s spending and balance.</string>

@@ -27,6 +27,7 @@ Each decision in part 3 has the options, an **Android proposal** (a starting poi
 | `8a76b5d` | 30 Oct | "Bells and whistles": widgets, Siri, quick actions, Pro subscription, CSV for all data, editing receipt items, Polish | **done**, except Siri (D3): part 1 (#3), widgets (#10), Pro (#12, purchases wait for the Play Console) |
 | `fa64623` | 3 Nov | cleanup: StoreKit test setup, privacy manifest, login stubs removed, version 1.0, medium chart widget | **done**: the medium chart widget (#10), the paywall's policy links and Data safety answers (#12), version 1.0 (`version-1.0`). The login removal needs nothing on Android. |
 | `1748a53` | 10 Nov | a shared photo or PDF is saved with the transaction, like scanned pages; the StoreKit test file's format | **done** (#11). The StoreKit file needs nothing (same prices and trials). |
+| `9235d59` | 2 Dec | "Preparing for deployment" (tag `v1.0`): iCloud sync turned on; the month chart sweeps in; the Categories list in name order; iPhone only and portrait only; the "balance" typo; share extension fixes | **done** (#16): the chart, the Categories order and the typo. **Open:** iCloud sync (D2) and the portrait lock. The share extension fixes need nothing: Android reads a shared photo at a reduced size already. |
 
 Those two commits change 74 files (+8,300 lines). About 1,600 lines are demo CSV data and 2,600 are the string
 catalog, which leaves about 4,000 lines of code, 1,400 of them tests. After part 1, what's left are the features
@@ -139,7 +140,7 @@ budgets) on and off separately in system settings.
 
 | | iOS | Android |
 |---|---|---|
-| Database | SwiftData. iCloud sync is prepared but off (`LedgerStore.swift`). | Room, version 3, with tested migrations |
+| Database | SwiftData, synced over iCloud between the user's Apple devices since `9235d59` (`LedgerStore.swift`) | Room, version 3, with tested migrations. No sync between devices (D2). |
 | While the phone is locked | Data can't be read (`NSFileProtectionComplete`) | Readable after the first unlock since boot, which is what lets alarms record planned transactions |
 | Receipt photos | Inside the database | JPEG files in the app's private folder |
 | Backup | **Included** in iCloud/computer backups and iPhone-to-iPhone transfer | **Included** since D2: in Google backup, only when encrypted end to end with the screen lock (Android 9+), and in phone-to-phone transfer. Google backup stops above 25 MB. Android 8: none. |
@@ -216,7 +217,7 @@ Play Console.
 |---|---|---|
 | ID | `work.spyglee.ledger` | The same since D6 (was `work.spyglee.ladger`). The Kotlin code keeps its `work.spyglee.ladger` package. |
 | Version | 1.0 | 1.0 (D7: the iOS version of the commit Android is synced to); separate build numbers |
-| Runs on | iOS 26.5, iPhone and iPad | Android 8.0 and later, phones and tablets |
+| Runs on | iOS 26.5, iPhone only and portrait only since `9235d59` | Android 8.0 and later, phones and tablets, any orientation |
 | URL scheme | `ladger://` (also with an a) | none; Android uses intents |
 | Icon | Three bars forming an L on black (since `8a76b5d`) | The same artwork (part 1), drawn a little smaller so the round and squircle masks of Android launchers don't cut off the bars; also a one-colour version for themed icons |
 
@@ -328,6 +329,9 @@ that's a backend project, not a port.
   25 MB, which is roughly 100 or more scanned receipts; we accept that.
 - iCloud sync: no work now. iOS doesn't turn it on before we agree whether Android needs sync too. If it does,
   that's a backend project.
+
+**Since then (2 December 2026):** iOS `9235d59` turned iCloud sync on. Whether Android needs sync is still to be
+agreed; until then only Apple devices sync.
 
 ### D3. What replaces Siri and Shortcuts on Android
 **Context.**

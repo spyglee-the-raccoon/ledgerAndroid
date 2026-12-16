@@ -47,6 +47,8 @@ Releasing, signing and the Play Data safety answers: [docs/RELEASE.md](docs/RELE
 - `tools/sync-ios-strings.ps1`: regenerates `strings.xml` (en/hr/uk/pl) from the iOS string catalog.
 - `tools/make-icons.py`: regenerates the launcher and Play icons from the iOS app icon (needs Pillow).
 - `tools/make-ka-ching.py`: regenerates the sound played after adding a transaction.
+- `tools/make-widget-previews.py`: retakes the widget pictures shown in the widget picker, from the real widgets
+  on an emulator (needs Pillow and adb). Run it when the look of a widget changes.
 
 ## Docs
 - [docs/android-status.md](docs/android-status.md): where Android stands and what comes next, for the iOS developer.

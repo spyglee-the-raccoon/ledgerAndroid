@@ -33,7 +33,10 @@ import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import java.time.Instant
+import java.time.ZoneId
 import kotlinx.coroutines.launch
+import work.spyglee.ladger.domain.WidgetSnapshot
 import work.spyglee.ladger.lock.AuthPurpose
 import work.spyglee.ladger.reminder.keepShownAmountsOffLockScreen
 import work.spyglee.ladger.ui.Authenticator
@@ -223,6 +226,18 @@ class MainActivity : FragmentActivity() {
         if (intent.getBooleanExtra(EXTRA_SHOW_REMINDER, false)) {
             container.applicationScope.launch { container.reminder.show(container.budgets.generalUsage()) }
         }
+        // `--ez widget_sample true` fills the widgets with iOS's example data until the app is closed,
+        // for the picker's preview pictures (docs/RELEASE.md).
+        if (intent.getBooleanExtra(EXTRA_WIDGET_SAMPLE, false)) {
+            container.widgetData.showSample(
+                WidgetSnapshot.sample(
+                    now = Instant.now(),
+                    zone = ZoneId.systemDefault(),
+                    foodName = getString(R.string.widget_sample_food),
+                    eatingOutName = getString(R.string.widget_sample_eating_out),
+                ),
+            )
+        }
         // `--es pin_widget chart|budget|transactions` asks the launcher to add that widget, for testing.
         val receiver = when (intent.getStringExtra(EXTRA_PIN_WIDGET)) {
             "chart" -> MonthChartWidgetReceiver::class.java
@@ -243,5 +258,6 @@ class MainActivity : FragmentActivity() {
         const val AUTHENTICATORS = BIOMETRIC_WEAK or DEVICE_CREDENTIAL
         const val EXTRA_SHOW_REMINDER = "show_reminder"
         const val EXTRA_PIN_WIDGET = "pin_widget"
+        const val EXTRA_WIDGET_SAMPLE = "widget_sample"
     }
 }

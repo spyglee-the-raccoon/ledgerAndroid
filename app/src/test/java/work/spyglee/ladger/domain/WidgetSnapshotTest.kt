@@ -132,4 +132,21 @@ class WidgetSnapshotTest {
         assertEquals(october.recentTransactions, november.recentTransactions)
         assertEquals(day(2026, 11, 1), november.month.start)
     }
+
+    @Test
+    fun `the example data for previews adds up`() {
+        val sample = WidgetSnapshot.sample(now, UTC, foodName = "Food", eatingOutName = "Eating out")
+
+        assertTrue(now in sample.month)
+        // The budget's spending is the chart's total, and the general limit is the one shown.
+        assertAmount("515", sample.slices.fold(BigDecimal.ZERO) { sum, slice -> sum + slice.amount })
+        assertAmount("515", sample.budget?.usage?.spent)
+        assertNull(sample.budget?.category)
+        assertEquals(listOf("Food", "Eating out", "", ""), sample.slices.map { it.name })
+        // Newest first, all before now, as the widget lists them.
+        val dates = sample.recentTransactions.map { it.transaction.date }
+        assertEquals(dates.sortedDescending(), dates)
+        assertTrue(dates.all { it < now })
+        assertEquals(WidgetSnapshot.RECENT_COUNT, sample.recentTransactions.size)
+    }
 }

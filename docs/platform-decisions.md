@@ -167,7 +167,7 @@ The same three as iOS (since D4).
 | Look | SwiftUI charts | Glance; the ring and the category icons are drawn as pictures, in the main donut's style |
 | With the app lock on | Everything shows (#16) | No amounts or notes (D5): a lock instead of the balance, budget name and bar only, transactions without amount and note |
 | Tapping | `ladger://` links to main, budgeting, accounts | The same screens, after unlocking, like the app icon shortcuts |
-| In the widget picker | Previews with sample data | The app icon, name and description; no preview yet |
+| In the widget picker | Previews with sample data | A picture of each widget with the same sample data, in the app's language. The pictures are fixed: light theme, and the currency of the language (the euro for English), not the phone's. |
 
 ### Ledger Pro
 The same products, prices, trial and locked screens (D1). Code ready; testing with Google Play waits for the
@@ -484,7 +484,8 @@ tell the user the same thing.
 
 **Decision:**
 - **Android** switches to exact alarms. It asks for the exact-alarm permission and stays inexact if the user
-  refuses.
+  refuses. Checked on 16 December: the permission Android uses (`SCHEDULE_EXACT_ALARM`) needs no Play
+  declaration after all; see [RELEASE.md](RELEASE.md), section 5.
 - **iOS** records planned transactions in a background refresh task, so "has been recorded" is true (fixes #10).
 
 ### D11. Fix shared bugs together, or keep matching

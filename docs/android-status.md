@@ -26,6 +26,7 @@ Everything below is merged into Android `main`, newest first. The D numbers are 
 
 | Merged | What | From | Pull request |
 | --- | --- | --- | --- |
+| 16 Dec | The phone's widget picker shows a picture of each widget, with the sample data iOS shows, in all four languages | Android only | #17 |
 | 16 Dec | The month chart sweeps in when it appears; the Categories list is in name order; the "balance" typo is gone | iOS `9235d59` | #16 |
 | 25 Nov | The CSV format written down for both apps, in [csv-format.md](csv-format.md) | D12 | #15 |
 | 25 Nov | Multi-page receipt scans: Add page and Done after each photo, up to five pages | D9 | #14 |
@@ -42,7 +43,7 @@ Everything below is merged into Android `main`, newest first. The D numbers are 
 | 10 Nov | Budgets, receipt items and photos, price comparison, Sources renamed to Accounts | iOS `46702e5` | #2 |
 | until 21 Oct | Everything up to planned transactions and list search | iOS up to `f909b82` | earlier |
 
-All 202 unit tests and 45 instrumented tests pass on an emulator. The multi-page scans also ran on a real phone with
+All 203 unit tests and 45 instrumented tests pass on an emulator. The multi-page scans also ran on a real phone with
 Android 17 on 25 November.
 
 ## Pro subscription
